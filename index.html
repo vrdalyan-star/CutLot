@@ -182,9 +182,9 @@ let frame = [100, 100];
 
 /* ====== UI helper ====== */
 let toastTimer;
-function toast(msg){
+function toast(msg, ms = 3200){
   const t = $('#toast'); t.textContent = msg; t.hidden = false;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3200);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, ms);
 }
 function busy(show, text, pct){
   $('#busy').hidden = !show;
@@ -515,35 +515,64 @@ function download(blob, name){
 }
 
 /* ====== Export ====== */
+// Foto resolusi penuh dipakai kalau bisa. Di HP dengan memori terbatas (atau file dari cloud
+// yang gagal dibaca ulang), pakai versi pratinjau (maks. 1600 px) supaya foto tetap tersimpan.
+async function decodeForExport(it){
+  try { return { img: await decode(it.file), full: true }; }
+  catch (err){ console.warn('Decode resolusi penuh gagal, pakai pratinjau:', err); return { img: it.src, full: false }; }
+}
+async function toJpegBlob(c){
+  try {
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('toBlob kosong')), 'image/jpeg', 0.92));
+  } catch {
+    const bin = atob(c.toDataURL('image/jpeg', 0.92).split(',')[1]), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new Blob([u], { type: 'image/jpeg' });
+  }
+}
+const errText = e => (e && (e.name ? e.name + (e.message ? ': ' + e.message : '') : String(e))) || 'error tidak diketahui';
+
 async function exportAll(){
   const [rw, rh] = S.ratio;
   const W = rw >= rh ? Math.round(SHORT_SIDE * rw / rh) : SHORT_SIDE;
   const H = rw >= rh ? SHORT_SIDE : Math.round(SHORT_SIDE * rh / rw);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d');
-  const out = [], n = S.items.length, pad = String(n).length;
+  const out = [], failed = [], n = S.items.length, pad = String(n).length;
+  let lowRes = 0, lastErr = null;
   try {
     for (let i = 0; i < n; i++){
       busy(true, `Memproses foto ${i + 1}/${n}`, (i / n) * 100);
       await new Promise(r => setTimeout(r, 0));          // beri napas ke UI
-      const it = S.items[i], bmp = await decode(it.file);
-      drawCrop(ctx, it, bmp, W, H); bmp.close();
-      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
-      if (!blob) throw new Error('Gagal membuat gambar');
-      const safe = it.name.replace(/[\\/:*?"<>|]/g, '_').slice(0, 60) || 'foto';
-      out.push({ name: `${String(i + 1).padStart(pad, '0')}-${safe}-${rw}x${rh}.jpg`, blob });
+      const it = S.items[i];
+      try {
+        const { img, full } = await decodeForExport(it);
+        if (!full) lowRes++;
+        drawCrop(ctx, it, img, W, H);
+        if (full && img.close) img.close();
+        const blob = await toJpegBlob(c);
+        const safe = it.name.replace(/[\\/:*?"<>|]/g, '_').slice(0, 60) || 'foto';
+        out.push({ name: `${String(i + 1).padStart(pad, '0')}-${safe}-${rw}x${rh}.jpg`, blob });
+      } catch (err){
+        console.error('Foto gagal diproses:', it.name, err);
+        failed.push(it.name); lastErr = err;               // satu foto gagal tidak membatalkan yang lain
+      }
     }
+    if (!out.length) throw lastErr || new Error('Tidak ada foto yang berhasil diproses');
+
     busy(true, 'Menyusun file…', 100);
-    const tag = `cutlot-${rw}x${rh}`;
     if (out.length === 1) download(out[0].blob, out[0].name);
     else {
       const files = [];
-      for (const f of out) files.push({ name: f.name, data: new Uint8Array(await f.blob.arrayBuffer()) });
-      download(makeZip(files), `${tag}.zip`);
+      for (const f of out){ files.push({ name: f.name, data: new Uint8Array(await f.blob.arrayBuffer()) }); f.blob = null; }
+      download(makeZip(files), `cutlot-${rw}x${rh}.zip`);
     }
-    toast(`Selesai: ${n} foto (${W}×${H})`);
+    if (failed.length) toast(`Tersimpan ${out.length} dari ${n} foto. Gagal: ${failed.slice(0, 3).join(', ')}${failed.length > 3 ? '…' : ''} (${errText(lastErr)})`, 9000);
+    else if (lowRes) toast(`Selesai: ${n} foto. ${lowRes} foto dipakai kualitas lebih rendah karena memori HP terbatas`, 7000);
+    else toast(`Selesai: ${n} foto (${W}×${H})`);
   } catch (err){
-    console.error(err); toast('Gagal memproses foto. Coba kurangi jumlah foto.');
+    console.error(err);
+    toast(`Gagal menyimpan: ${errText(err)}`, 10000);
   } finally { busy(false); }
 }
 $('#save').addEventListener('click', () => { if (S.items.length) exportAll(); });
