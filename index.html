@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23141414%22/%3E%3Cg%20transform%3D%22translate%285%205%29%20scale%28.9167%29%22%20color%3D%22%23fff%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221.8%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%223%22%20y%3D%2213%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221.8%22%20fill%3D%22currentColor%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221.8%22%20fill%3D%22currentColor%22/%3E%3Cpath%20d%3D%22M14.1%207.6V4.1H17.6M19.9%206.4V9.9H16.4%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22miter%22/%3E%3C/g%3E%3C/svg%3E">
 <title>CutLot - Crop banyak foto sekali klik</title>
 <meta name="description" content="CutLot: crop banyak foto sekaligus langsung di browser. Foto tidak di-upload ke server.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..650&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#141414; --ink-2:#222; --panel:#e6e6e6; --card:#fff; --line:#cdcdcd;
-    --muted:#666; --accent:#141414; --accent-ink:#000; --accent-soft:#d6d6d6; --danger:#d92d3a;
+    --ink:#111; --ink-2:#222; --panel:#d6d6d6; --card:#fff; --line:#b4b4b4;
+    --muted:#4d4d4d; --accent:#111; --accent-ink:#000; --accent-soft:#c2c2c2; --danger:#d92d3a;
     --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
     --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
@@ -26,7 +27,7 @@
 
   /* tombol */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);transition:background .15s,border-color .15s}
-  .btn:hover{border-color:#999;background:#f5f5f5}
+  .btn:hover{border-color:#777;background:#f2f2f2}
   .btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.solid:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
   .btn.big{height:56px;padding:0 32px;font-size:19px;border-radius:14px}
@@ -45,16 +46,17 @@
 
   /* ---------- Home ---------- */
   #home{min-height:100dvh;display:flex;flex-direction:column}
-  #home header{padding:22px 28px;display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.02em}
-  #home header svg{color:var(--ink)}
-  .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:24px 28px 72px;text-align:center}
+  .logo{display:flex;align-items:center;justify-content:flex-start;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.02em;padding:max(16px,env(safe-area-inset-top)) 20px 0;align-self:stretch}
+  .logo svg{color:var(--ink);flex:none}
+  .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:32px 28px 64px;text-align:center}
   h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(36px,8vw,60px);letter-spacing:-.035em;line-height:1.04;color:var(--ink)}
   .drop{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px 28px 32px;width:min(400px,calc(100% - 28px));display:flex;flex-direction:column;align-items:center;gap:16px;transition:background .15s,border-color .15s}
   .drop .marks{inset:-10px}
   .drop.over{background:var(--accent-soft);border-color:var(--accent)}
   .drop.over .marks{--mk:var(--accent)}
   .drop p{margin:0;color:var(--muted);font-size:15px}
-  .note{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0}
+  .note{color:var(--muted);font-size:15.5px;line-height:1.6;margin:0;max-width:420px}
+  .note b{color:var(--ink);font-weight:650}
 
   /* ---------- Editor ---------- */
   #editor{height:100dvh;display:flex;flex-direction:column}
@@ -66,6 +68,20 @@
   .frame .marks{--mk:rgba(255,255,255,.85)}
   #view{touch-action:none;cursor:grab;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
   #view:active{cursor:grabbing}
+  /* pegangan bingkai (mode Custom): tarik sudut atau sisi untuk mengubah bentuk crop */
+  .hd{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;display:none;touch-action:none;z-index:2}
+  .stage.custom .hd{display:block}
+  .hd::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:3px;box-shadow:0 0 0 1.5px rgba(0,0,0,.55);transform:translate(-50%,-50%)}
+  .hd.c::after{width:14px;height:14px}
+  .hd.x::after{width:6px;height:22px}
+  .hd.y::after{width:22px;height:6px}
+  .hd[data-d="-1,-1"],.hd[data-d="1,1"]{cursor:nwse-resize}
+  .hd[data-d="1,-1"],.hd[data-d="-1,1"]{cursor:nesw-resize}
+  .hd[data-d="-1,0"],.hd[data-d="1,0"]{cursor:ew-resize}
+  .hd[data-d="0,-1"],.hd[data-d="0,1"]{cursor:ns-resize}
+  .hint .c{display:none}
+  .hint.custom .c{display:inline}
+  .hint.custom .t,.hint.custom .m{display:none}
   .hint{margin:-4px 0 0;text-align:center;font-size:13px;color:var(--muted)}
   .hint{transition:opacity .25s}
   .hint.gone{opacity:0}
@@ -73,7 +89,7 @@
   @media (pointer:coarse){.hint .t{display:inline}.hint .m{display:none}}
   .tools{display:flex;align-items:center;gap:10px}
   .tbtn{display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:44px;height:44px;padding:0 12px;color:var(--ink);transition:background .15s,border-color .15s}
-  .tbtn:hover{border-color:#999;background:#f5f5f5}
+  .tbtn:hover{border-color:#777;background:#f2f2f2}
   .tbtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
   .tbtn.txt{font-size:14.5px;font-weight:600}
   .zoomwrap{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
@@ -86,9 +102,28 @@
   .ratios{display:flex;justify-content:center;gap:8px}
   .ratio{flex:1;max-width:84px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:600;color:var(--muted);transition:background .15s,border-color .15s,color .15s}
   .ratio i{display:block;border:2px solid currentColor;border-radius:2px}
-  .ratio:hover{border-color:#999;color:var(--ink)}
+  .ratio:hover{border-color:#777;color:var(--ink)}
   .ratio[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .grid{flex:1;min-height:0;overflow:auto;background:#0b0b0b;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+  .ratio{min-width:0;padding:0}
+  .ratio.custom i{border-style:dashed}
+  @media (max-width:380px){.ratios{gap:6px}.ratio{font-size:12px}}
+  .custom-row{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+  .custom-row label{display:grid;gap:4px;min-width:0;flex:1 1 0;max-width:120px;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .custom-row input{width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font:inherit;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .custom-row input[aria-invalid=true]{border-color:var(--danger)}
+  .custom-row .times,.custom-row .unit{height:44px;display:grid;place-items:center;color:var(--muted);font-weight:600}
+  .custom-info{height:44px;display:grid;place-items:center;padding:0 10px;min-width:56px;margin-left:4px;border-radius:12px;background:var(--accent-soft);font-size:14px;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+  .custom-info:empty{display:none}
+  .custom-msg{margin:-4px 0 0;text-align:center;font-size:13.5px;color:var(--danger)}
+  .gridpane{flex:1;min-height:0;display:flex;flex-direction:column;background:#0b0b0b}
+  .gridbar{display:flex;align-items:center;gap:8px;padding:12px 16px 0;min-height:48px;color:#bdbdbd;font-size:14px;font-weight:600;white-space:nowrap}
+  .gridbar .sp{flex:1}
+  .gbtn{white-space:nowrap;height:36px;padding:0 14px;border-radius:10px;background:transparent;border:1px solid #555;color:#fff;font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
+  .gbtn:hover{border-color:#bbb}
+  .gbtn.solid{background:#fff;border-color:#fff;color:#111}
+  .gbtn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+  .gbtn:disabled{opacity:.4;cursor:default}
+  .grid{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
   .cell{position:relative;border-radius:9px;cursor:pointer;background:var(--ink-2);padding:0;outline:3px solid transparent;outline-offset:2px;transition:outline-color .12s}
   .cell canvas{display:block;width:100%;height:auto;border-radius:9px}
   .cell:hover{outline-color:rgba(255,255,255,.28)}
@@ -97,6 +132,10 @@
   .cell.sel .num{background:#fff;color:var(--ink)}
   .cell .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(11,11,11,.78);color:#fff;padding:0;display:grid;place-items:center;transition:background .15s}
   .cell .x:hover{background:var(--danger)}
+  .cell .chk{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:rgba(11,11,11,.55);color:transparent;display:grid;place-items:center}
+  .cell.picked{outline-color:#fff}
+  .cell.picked .chk{background:#fff;color:#111}
+  .grid.picking .cell:not(.picked) canvas{opacity:.55}
   .cell.add{border:1.5px dashed #555;color:#9a9a9a;display:grid;place-items:center;font-size:14.5px;font-weight:600;background:transparent;min-height:60px;transition:border-color .15s,color .15s}
   .cell.add:hover{border-color:#ccc;color:#fff;outline-color:transparent}
   @media (min-width:900px){
@@ -104,7 +143,7 @@
     .work{flex-direction:row}
     .left{flex:1.3;min-height:0;padding:0 20px 20px}
     .stage{height:auto;flex:1;min-height:0}
-    .grid{flex:1}
+    .gridpane{flex:1}
   }
 
   /* ---------- Overlay & toast ---------- */
@@ -119,21 +158,28 @@
   #busy .bar{height:6px;background:var(--line);border-radius:3px;margin-top:16px;overflow:hidden}
   #busy .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s}
   #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;font-weight:500;z-index:30;max-width:90vw;text-align:center;box-shadow:0 6px 24px rgba(13,16,21,.3)}
+  /* HP landscape / layar pendek: halaman editor boleh di-scroll supaya semua kontrol terjangkau */
+  @media (max-height:560px) and (max-width:899px){
+    #editor{height:auto;min-height:100dvh;overflow-y:auto}
+    .work{min-height:auto}
+    .stage{height:max(200px,60dvh)}
+    #grid{max-height:none;overflow:visible}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <main id="home">
-  <header><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v4H3M17 3v4h4M7 21v-4H3M17 21v-4h4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" stroke="none"/></svg>CutLot</header>
-  <section class="hero">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.8" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="1.8" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="1.8" fill="currentColor"/><path d="M14.1 7.6V4.1H17.6M19.9 6.4V9.9H16.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/></svg>CutLot</div>
+    <section class="hero">
     <h1>Crop banyak foto<br>sekali klik</h1>
     <div class="drop" id="drop">
       <span class="marks" aria-hidden="true"></span>
       <button class="btn solid big" id="pick" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Pilih Foto</button>
       <p>atau drop foto di sini</p>
     </div>
-    <p class="note">Bisa pilih banyak foto sekaligus<br>Diproses di browser, foto tidak di-upload</p>
+    <p class="note"><b>Crop puluhan foto sekaligus.</b> Pilih fotonya, tentukan rasio atau ukuran piksel, atur posisi tiap foto, lalu unduh semuanya dalam satu ZIP. Diproses di browser, foto tidak di-upload.</p>
   </section>
 </main>
 
@@ -144,8 +190,8 @@
   </div>
   <div class="work">
     <div class="left">
-      <div class="stage" id="stage"><div class="frame"><canvas id="view" aria-label="Pratinjau crop. Geser untuk memindah, cubit atau scroll untuk zoom."></canvas><span class="marks" aria-hidden="true"></span></div></div>
-      <p class="hint" id="hint"><span class="t">Geser foto untuk memindah, cubit untuk zoom</span><span class="m">Seret foto untuk memindah, scroll untuk zoom</span></p>
+      <div class="stage" id="stage"><div class="frame"><canvas id="view" aria-label="Pratinjau crop. Geser untuk memindah, cubit atau scroll untuk zoom."></canvas><span class="marks" aria-hidden="true"></span><span class="hd c" data-d="-1,-1" style="left:0%;top:0%"></span><span class="hd y" data-d="0,-1" style="left:50%;top:0%"></span><span class="hd c" data-d="1,-1" style="left:100%;top:0%"></span><span class="hd x" data-d="-1,0" style="left:0%;top:50%"></span><span class="hd x" data-d="1,0" style="left:100%;top:50%"></span><span class="hd c" data-d="-1,1" style="left:0%;top:100%"></span><span class="hd y" data-d="0,1" style="left:50%;top:100%"></span><span class="hd c" data-d="1,1" style="left:100%;top:100%"></span></div></div>
+      <p class="hint" id="hint"><span class="t">Geser foto untuk memindah, cubit untuk zoom</span><span class="m">Seret foto untuk memindah, scroll untuk zoom</span><span class="c">Tarik sudut atau sisi bingkai untuk mengatur bentuk crop</span></p>
       <div class="tools">
         <button class="tbtn" id="flip" type="button" aria-label="Cermin (balik horizontal)" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M8 7 3 17h5z"/><path d="M16 7l5 10h-5z"/></svg></button>
         <button class="tbtn" id="rotR" type="button" aria-label="Putar 90°"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
@@ -153,8 +199,16 @@
         <button class="tbtn txt" id="reset" type="button">Reset</button>
       </div>
       <div class="ratios" id="ratios"></div>
+      <div class="custom-row" id="customRow" hidden>
+        <label>Lebar<input id="cw" type="number" inputmode="numeric" min="100" max="4000" step="1" aria-describedby="customMsg"></label>
+        <span class="times" aria-hidden="true">×</span>
+        <label>Tinggi<input id="ch" type="number" inputmode="numeric" min="100" max="4000" step="1" aria-describedby="customMsg"></label>
+        <span class="unit">px</span>
+        <span class="custom-info" id="customInfo" title="Rasio"></span>
+      </div>
+      <p class="custom-msg" id="customMsg" role="status" hidden></p>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="gridpane"><div class="gridbar" id="gridbar"></div><div class="grid" id="grid"></div></div>
   </div>
 </main>
 
@@ -177,7 +231,7 @@ const MAX_PHOTOS = 100;
 const ZOOM_MAX = 5;
 
 const $ = s => document.querySelector(s);
-const S = { items: [], sel: -1, ratio: [1,1] };
+const S = { items: [], sel: -1, ratio: [1,1], custom: null, pick: null };   // pick = Set foto yang dipilih (mode Pilih), atau null   // custom = {w, h} dalam piksel, atau null
 let frame = [100, 100];
 
 /* ====== UI helper ====== */
@@ -285,13 +339,18 @@ async function addFiles(fileList){
 
 /* ====== Render ====== */
 const view = $('#view');
+let boxS = 1, boxOff = [0, 0];   // posisi pusat bingkai Custom terhadap pusat area (px)   // skala bingkai Custom terhadap area maksimal (1 = penuh)
 function computeFrame(){
   const st = $('#stage'), pad = 20;
   const W = Math.max(40, st.clientWidth - pad * 2), H = Math.max(40, st.clientHeight - pad * 2);
   const [rw, rh] = S.ratio;
   let fw = W, fh = W * rh / rw;
   if (fh > H){ fh = H; fw = H * rw / rh; }
-  frame = [fw, fh];
+  const bs = S.custom ? boxS : 1;
+  frame = [fw * bs, fh * bs];
+  if (!S.custom) boxOff = [0, 0];
+  else boxOff = [Math.max(-(W - frame[0]) / 2, Math.min((W - frame[0]) / 2, boxOff[0])), Math.max(-(H - frame[1]) / 2, Math.min((H - frame[1]) / 2, boxOff[1]))];
+  $('.frame').style.transform = `translate(${boxOff[0]}px, ${boxOff[1]}px)`;
 }
 function renderPreview(){
   const it = S.items[S.sel]; if (!it || $('#editor').hidden) return;
@@ -317,10 +376,12 @@ function drawThumb(i){
 }
 function renderGrid(){
   const grid = $('#grid'); grid.textContent = '';
-  const [rw, rh] = S.ratio, tw = 280, th = Math.round(tw * rh / rw);
+  grid.classList.toggle('picking', !!S.pick);
+  const [rw, rh] = S.ratio, T = 300;
+  const tw = Math.max(8, Math.round(rw >= rh ? T : T * rw / rh)), th = Math.max(8, Math.round(rw >= rh ? T * rh / rw : T));
   S.items.forEach((it, i) => {
     const cell = document.createElement('div');
-    cell.className = 'cell' + (i === S.sel ? ' sel' : '');
+    cell.className = 'cell' + (!S.pick && i === S.sel ? ' sel' : '') + (S.pick && S.pick.has(it) ? ' picked' : '');
     cell.setAttribute('role', 'button'); cell.tabIndex = 0;
     cell.setAttribute('aria-label', `Foto ${i + 1}: ${it.name}`);
     const c = document.createElement('canvas'); c.width = tw; c.height = th; it.thumb = c;
@@ -329,12 +390,20 @@ function renderGrid(){
     x.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     const num = document.createElement('span'); num.className = 'num'; num.textContent = i + 1; x.setAttribute('aria-label', `Hapus foto ${i + 1}`);
     x.addEventListener('click', e => { e.stopPropagation(); removeItem(i); });
-    cell.append(c, num, x);
-    cell.addEventListener('click', () => select(i));
-    cell.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(i); } });
+    const act = () => S.pick ? togglePick(it) : select(i);
+    if (S.pick){
+      const k = document.createElement('span'); k.className = 'chk'; k.setAttribute('aria-hidden', 'true');
+      k.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      cell.setAttribute('aria-pressed', String(S.pick.has(it)));
+      cell.append(c, num, k);
+    } else cell.append(c, num, x);
+    cell.addEventListener('click', act);
+    cell.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); act(); } });
     grid.append(cell);
     drawThumb(i);
   });
+  renderBar();
+  if (S.pick) return;
   const add = document.createElement('button');
   add.type = 'button'; add.className = 'cell add'; add.style.aspectRatio = `${rw} / ${rh}`; add.textContent = '+ Tambah foto';
   add.addEventListener('click', () => $('#file').click());
@@ -345,7 +414,11 @@ function syncControls(){
   $('#zoom').value = Math.round(it.zoom * 100);
   $('#zoomv').textContent = Math.round(it.zoom * 100) + '%';
   syncFlip();
-  document.querySelectorAll('.ratio').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === S.ratio.join(':'))));
+  const key = S.custom ? 'custom' : S.ratio.join(':');
+  document.querySelectorAll('.ratio').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === key)));
+  $('#customRow').hidden = !S.custom;
+  $('#stage').classList.toggle('custom', !!S.custom);
+  $('#hint').classList.toggle('custom', !!S.custom);
   renderPreview();
 }
 let raf = 0;
@@ -358,11 +431,52 @@ function select(i){
   document.querySelectorAll('.cell:not(.add)').forEach((c, k) => c.classList.toggle('sel', k === i));
   syncControls();
 }
+function mkBtn(label, cls, fn, disabled){
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'gbtn' + (cls ? ' ' + cls : '');
+  b.textContent = label; b.disabled = !!disabled; b.addEventListener('click', fn); return b;
+}
+function renderBar(){
+  const bar = $('#gridbar'); bar.textContent = '';
+  const n = S.items.length, label = document.createElement('span');
+  const sp = document.createElement('span'); sp.className = 'sp';
+  if (!S.pick){
+    label.textContent = n + ' foto';
+    bar.append(label, sp, mkBtn('Pilih', '', () => { S.pick = new Set(); renderGrid(); }));
+  } else {
+    const k = S.pick.size, all = k === n;
+    label.textContent = k + ' dipilih';
+    bar.append(mkBtn(all ? 'Kosongkan' : 'Semua', '', () => { S.pick = all ? new Set() : new Set(S.items); renderGrid(); }),
+      label, sp,
+      mkBtn('Hapus', 'danger', askRemovePicked, k === 0),
+      mkBtn('Selesai', 'solid', () => { S.pick = null; renderGrid(); syncControls(); }));
+  }
+}
+function togglePick(it){
+  S.pick.has(it) ? S.pick.delete(it) : S.pick.add(it);
+  const i = S.items.indexOf(it), cell = document.querySelectorAll('.cell:not(.add)')[i];
+  if (cell){ cell.classList.toggle('picked', S.pick.has(it)); cell.setAttribute('aria-pressed', String(S.pick.has(it))); }
+  renderBar();
+}
+function askRemovePicked(){
+  const k = S.pick.size; if (!k) return;
+  ask(`Hapus ${k} foto?`, 'Foto yang dihapus bisa dipilih lagi lewat Tambah foto.', 'Hapus', removePicked);
+}
+function removePicked(){
+  const gone = S.pick, curIt = S.items[S.sel], oldSel = S.sel;
+  S.items.forEach(it => { if (gone.has(it)){ if (it.src.close) it.src.close(); known.delete(keyOf(it.file)); } });
+  S.items = S.items.filter(it => !gone.has(it));
+  S.pick = null;
+  if (!S.items.length){ S.sel = -1; resetRatio(); show('home'); return; }
+  const idx = S.items.indexOf(curIt);
+  S.sel = idx >= 0 ? idx : Math.min(oldSel, S.items.length - 1);
+  renderGrid(); syncControls();
+  toast(`${gone.size} foto dihapus`);
+}
 function removeItem(i){
   const it = S.items[i]; if (it.src.close) it.src.close();
   known.delete(keyOf(it.file));
   S.items.splice(i, 1);
-  if (!S.items.length){ S.sel = -1; show('home'); return; }
+  if (!S.items.length){ S.sel = -1; resetRatio(); show('home'); return; }
   S.sel = Math.min(S.sel > i ? S.sel - 1 : S.sel, S.items.length - 1);
   renderGrid(); syncControls();
 }
@@ -451,9 +565,116 @@ RATIOS.forEach(([w, h]) => {
   g.style.width = (w >= h ? k : k * w / h) + 'px'; g.style.height = (w >= h ? k * h / w : k) + 'px';
   const lab = document.createElement('span'); lab.textContent = `${w}:${h}`;
   b.append(g, lab);
-  b.addEventListener('click', () => { S.ratio = [w, h]; renderGrid(); syncControls(); });
+  b.addEventListener('click', () => { S.ratio = [w, h]; S.custom = null; showCustom(''); renderGrid(); syncControls(); });
   $('#ratios').append(b);
 });
+
+/* ====== Custom ukuran (piksel) ====== */
+const LIM = { min: 100, max: 4000, area: 16e6, aspect: 10 };   // batas aman supaya HP tidak kehabisan memori
+let lastCustom = null, customTimer = 0;
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function ratioLabel(w, h){
+  const g = gcd(w, h), a = w / g, b = h / g;
+  if (a <= 40 && b <= 40) return `${a}:${b}`;
+  for (let n = 1; n <= 20; n++){                       // rasio sederhana terdekat (selisih < 1%), misalnya 846×1080 ≈ 4:5
+    const m = Math.round(n * h / w);
+    if (m >= 1 && m <= 20 && Math.abs(n / m - w / h) / (w / h) < 0.01) return `≈${n}:${m}`;
+  }
+  return `≈${(w / h).toFixed(2)}`;
+}
+function defaultSize([rw, rh]){ return rw >= rh ? { w: Math.round(SHORT_SIDE * rw / rh), h: SHORT_SIDE } : { w: SHORT_SIDE, h: Math.round(SHORT_SIDE * rh / rw) }; }
+function checkCustom(w, h){
+  if (!Number.isInteger(w) || !Number.isInteger(h)) return 'Isi lebar dan tinggi dengan angka bulat';
+  if (w < LIM.min || h < LIM.min) return `Minimal ${LIM.min} px per sisi`;
+  if (w > LIM.max || h > LIM.max) return `Maksimal ${LIM.max} px per sisi`;
+  if (w * h > LIM.area) return 'Terlalu besar. Maksimal 16 juta piksel, misalnya 4000×4000';
+  if (Math.max(w / h, h / w) > LIM.aspect) return 'Perbandingan terlalu ekstrem. Maksimal 10:1';
+  return '';
+}
+function showCustom(msg, w, h){
+  const m = $('#customMsg'); m.textContent = msg; m.hidden = !msg;
+  $('#cw').setAttribute('aria-invalid', String(!!msg)); $('#ch').setAttribute('aria-invalid', String(!!msg));
+  $('#customInfo').textContent = (!msg && w && h) ? ratioLabel(w, h) : '';
+}
+function applyCustom(w, h){
+  lastCustom = { w, h }; S.custom = { w, h }; S.ratio = [w, h];
+  renderGrid(); syncControls();
+}
+function selectCustom(){
+  if (!S.custom){ boxS = 0.85; boxOff = [0, 0]; }
+  const base = S.custom || lastCustom || defaultSize(S.ratio);
+  $('#cw').value = base.w; $('#ch').value = base.h;
+  clearTimeout(customTimer); showCustom('', base.w, base.h);
+  applyCustom(base.w, base.h);
+}
+function onCustomInput(){
+  clearTimeout(customTimer);
+  const w = Number($('#cw').value), h = Number($('#ch').value), msg = checkCustom(w, h);
+  showCustom(msg, w, h);
+  if (!msg) customTimer = setTimeout(() => { boxS = 1; boxOff = [0, 0]; applyCustom(w, h); }, 250);   // tunggu pengetikan selesai
+}
+// dipanggil sebelum Simpan: pastikan angka yang tampil di kolom = yang dipakai
+function flushCustom(){
+  clearTimeout(customTimer);
+  const w = Number($('#cw').value), h = Number($('#ch').value), msg = checkCustom(w, h);
+  showCustom(msg, w, h);
+  if (msg){ toast(msg, 5000); return false; }
+  if (!S.custom || S.custom.w !== w || S.custom.h !== h){ boxS = 1; boxOff = [0, 0]; applyCustom(w, h); }
+  return true;
+}
+{
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'ratio custom'; b.dataset.r = 'custom';
+  const g = document.createElement('i'); g.style.width = '18px'; g.style.height = '14px';
+  const lab = document.createElement('span'); lab.textContent = 'Custom';
+  b.append(g, lab); b.addEventListener('click', selectCustom);
+  $('#ratios').append(b);
+}
+// tarik pegangan bingkai: bentuk bingkai = rasio baru; ukuran piksel mengikuti sisi terpanjang yang sedang dipakai
+let dragH = null;
+document.querySelectorAll('.hd').forEach(h => {
+  h.addEventListener('pointerdown', e => {
+    if (!S.custom) return;
+    e.preventDefault(); h.setPointerCapture(e.pointerId); dismissHint(); clearTimeout(customTimer);
+    const [sx, sy] = h.dataset.d.split(',').map(Number);
+    dragH = { id: e.pointerId, sx, sy, x: e.clientX, y: e.clientY, fw: frame[0], fh: frame[1], off: boxOff.slice(), snap: S.items.map(it => ({ zoom: it.zoom, ox: it.ox, oy: it.oy })), L: Math.max(S.custom.w, S.custom.h) };
+  });
+  h.addEventListener('pointermove', e => {
+    if (!dragH || e.pointerId !== dragH.id) return;
+    const st = $('#stage'), pad = 20, W = st.clientWidth - pad * 2, H = st.clientHeight - pad * 2;
+    // hanya sisi yang ditarik yang bergerak; sisi seberangnya tetap di tempatnya
+    const { sx, sy, fw, fh, off } = dragH;
+    const left = off[0] - fw / 2, right = off[0] + fw / 2, top = off[1] - fh / 2, bottom = off[1] + fh / 2;
+    let dw = fw, dh = fh;
+    if (sx) dw = Math.min(sx > 0 ? W / 2 - left : right + W / 2, Math.max(40, fw + sx * (e.clientX - dragH.x)));
+    if (sy) dh = Math.min(sy > 0 ? H / 2 - top : bottom + H / 2, Math.max(40, fh + sy * (e.clientY - dragH.y)));
+    // jaga batas rasio 10:1 (hanya sisi yang ditarik yang boleh dikoreksi)
+    if (sx) dw = Math.max(dh / LIM.aspect, Math.min(dw, dh * LIM.aspect));
+    if (sy) dh = Math.max(dw / LIM.aspect, Math.min(dh, dw * LIM.aspect));
+    const nOff = [off[0] + sx * (dw - fw) / 2, off[1] + sy * (dh - fh) / 2];
+    const L = dragH.L, w = dw >= dh ? L : Math.round(L * dw / dh), hh = dw >= dh ? Math.round(L * dh / dw) : L;
+    if (checkCustom(w, hh)) return;
+    const fitW = Math.min(W, H * dw / dh);                                      // lebar bingkai maksimal untuk rasio ini
+    boxS = Math.min(1, dw / fitW); boxOff = nOff;
+    lastCustom = { w, h: hh }; S.custom = { w, h: hh }; S.ratio = [w, hh];
+    $('#cw').value = w; $('#ch').value = hh; showCustom('', w, hh);
+    // foto tetap di tempatnya di layar: hanya bingkai yang bergerak (tidak ikut zoom in/out)
+    S.items.forEach((it, i) => {
+      const q = dragH.snap[i], r = it.rot % 180 !== 0, iw = r ? it.src.height : it.src.width, ih = r ? it.src.width : it.src.height;
+      const b0 = Math.max(fw / iw, fh / ih), b1 = Math.max(dw / iw, dh / ih);
+      it.zoom = Math.min(ZOOM_MAX, Math.max(1, q.zoom * b0 / b1));
+      it.ox = (q.ox * fw - (nOff[0] - off[0])) / dw;
+      it.oy = (q.oy * fh - (nOff[1] - off[1])) / dh;
+    });
+    const cz = cur(); if (cz){ $('#zoom').value = Math.round(cz.zoom * 100); $('#zoomv').textContent = Math.round(cz.zoom * 100) + '%'; }
+    renderPreview();
+  });
+  const end = e => { if (!dragH || e.pointerId !== dragH.id) return; dragH = null; renderGrid(); };
+  ['pointerup', 'pointercancel'].forEach(t => h.addEventListener(t, end));
+});
+$('#cw').addEventListener('input', onCustomInput);
+$('#ch').addEventListener('input', onCustomInput);
+[$('#cw'), $('#ch')].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); el.blur(); flushCustom(); } }));
 new ResizeObserver(() => renderPreview()).observe($('#stage'));
 
 /* ====== Input file & drag-drop ====== */
@@ -464,17 +685,23 @@ const drop = $('#drop');
 ['dragleave', 'drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
 document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
 
+let confirmAct = null;
 function askDiscard(open){
   $('#confirm').hidden = !open;
-  if (open) $('#cNo').focus();
+  if (open) $('#cNo').focus(); else confirmAct = null;
 }
+function ask(title, desc, yes, act){
+  $('#cTitle').textContent = title; $('#cDesc').textContent = desc; $('#cYes').textContent = yes;
+  confirmAct = act; askDiscard(true);
+}
+function resetRatio(){ S.ratio = [1, 1]; S.custom = null; boxS = 1; boxOff = [0, 0]; showCustom(''); }
 function discardAll(){
   S.items.forEach(it => it.src.close && it.src.close());
-  S.items = []; S.sel = -1; known.clear(); askDiscard(false); show('home');
+  S.items = []; S.sel = -1; S.pick = null; known.clear(); resetRatio(); show('home');
 }
-$('#cancel').addEventListener('click', () => askDiscard(true));
+$('#cancel').addEventListener('click', () => ask('Buang semua foto?', 'Semua foto dan hasil editmu akan dihapus.', 'Buang foto', discardAll));
 $('#cNo').addEventListener('click', () => askDiscard(false));
-$('#cYes').addEventListener('click', discardAll);
+$('#cYes').addEventListener('click', () => { const f = confirmAct; askDiscard(false); if (f) f(); });
 $('#confirm').addEventListener('click', e => { if (e.target.id === 'confirm') askDiscard(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#confirm').hidden) askDiscard(false); });
 
@@ -534,8 +761,9 @@ const errText = e => (e && (e.name ? e.name + (e.message ? ': ' + e.message : ''
 
 async function exportAll(){
   const [rw, rh] = S.ratio;
-  const W = rw >= rh ? Math.round(SHORT_SIDE * rw / rh) : SHORT_SIDE;
-  const H = rw >= rh ? SHORT_SIDE : Math.round(SHORT_SIDE * rh / rw);
+  const W = S.custom ? S.custom.w : (rw >= rh ? Math.round(SHORT_SIDE * rw / rh) : SHORT_SIDE);
+  const H = S.custom ? S.custom.h : (rw >= rh ? SHORT_SIDE : Math.round(SHORT_SIDE * rh / rw));
+  const tag = S.custom ? `${W}x${H}` : `${rw}x${rh}`;            // custom: nama file memakai ukuran piksel
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d');
   const out = [], failed = [], n = S.items.length, pad = String(n).length;
@@ -552,7 +780,7 @@ async function exportAll(){
         if (full && img.close) img.close();
         const blob = await toJpegBlob(c);
         const safe = it.name.replace(/[\\/:*?"<>|]/g, '_').slice(0, 60) || 'foto';
-        out.push({ name: `${String(i + 1).padStart(pad, '0')}-${safe}-${rw}x${rh}.jpg`, blob });
+        out.push({ name: `${String(i + 1).padStart(pad, '0')}-${safe}-${tag}.jpg`, blob });
       } catch (err){
         console.error('Foto gagal diproses:', it.name, err);
         failed.push(it.name); lastErr = err;               // satu foto gagal tidak membatalkan yang lain
@@ -565,7 +793,7 @@ async function exportAll(){
     else {
       const files = [];
       for (const f of out){ files.push({ name: f.name, data: new Uint8Array(await f.blob.arrayBuffer()) }); f.blob = null; }
-      download(makeZip(files), `cutlot-${rw}x${rh}.zip`);
+      download(makeZip(files), `cutlot-${tag}.zip`);
     }
     if (failed.length) toast(`Tersimpan ${out.length} dari ${n} foto. Gagal: ${failed.slice(0, 3).join(', ')}${failed.length > 3 ? '…' : ''} (${errText(lastErr)})`, 9000);
     else if (lowRes) toast(`Selesai: ${n} foto. ${lowRes} foto dipakai kualitas lebih rendah karena memori HP terbatas`, 7000);
@@ -575,7 +803,11 @@ async function exportAll(){
     toast(`Gagal menyimpan: ${errText(err)}`, 10000);
   } finally { busy(false); }
 }
-$('#save').addEventListener('click', () => { if (S.items.length) exportAll(); });
+$('#save').addEventListener('click', () => {
+  if (!S.items.length) return;
+  if (!$('#customRow').hidden && !flushCustom()) return;
+  exportAll();
+});
 
 // hook kecil untuk tes otomatis
 window.__cutlot = S;
